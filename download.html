@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#1a237e">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Sigma">
+    <meta name="application-name" content="Sigma">
+    <meta name="msapplication-TileColor" content="#1a237e">
+    <meta name="description" content="Sigma Refrigeração - Gestão de Equipamentos">
+    
+    <title>Sigma - Gestão de Equipamentos</title>
+    
+    <link rel="manifest" href="/manifest.json">
+    <link rel="icon" type="image/png" href="/assets/images/logo.png">
+    <link rel="apple-touch-icon" href="/assets/images/logo.png">
+    
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #1a237e 0%, #3949ab 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            color: #fff;
+        }
+        .container {
+            text-align: center;
+            max-width: 400px;
+            width: 100%;
+        }
+        .logo {
+            width: 120px;
+            height: 120px;
+            border-radius: 24px;
+            margin-bottom: 24px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+        }
+        h1 {
+            font-size: 32px;
+            font-weight: 800;
+            margin-bottom: 8px;
+            letter-spacing: 2px;
+        }
+        .subtitle {
+            font-size: 16px;
+            opacity: 0.9;
+            margin-bottom: 40px;
+        }
+        .install-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            background: #fff;
+            color: #1a237e;
+            border: none;
+            padding: 18px 32px;
+            font-size: 18px;
+            font-weight: 700;
+            border-radius: 14px;
+            cursor: pointer;
+            width: 100%;
+            margin-bottom: 16px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .install-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+        .install-btn svg {
+            width: 24px;
+            height: 24px;
+        }
+        .enter-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            background: transparent;
+            color: #fff;
+            border: 2px solid rgba(255,255,255,0.5);
+            padding: 16px 32px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 14px;
+            cursor: pointer;
+            width: 100%;
+            transition: background 0.2s, border-color 0.2s;
+        }
+        .enter-btn:hover {
+            background: rgba(255,255,255,0.1);
+            border-color: #fff;
+        }
+        .instructions {
+            background: rgba(255,255,255,0.1);
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 32px;
+            text-align: left;
+        }
+        .instructions h3 {
+            font-size: 14px;
+            margin-bottom: 12px;
+            opacity: 0.9;
+        }
+        .instructions p {
+            font-size: 13px;
+            line-height: 1.6;
+            opacity: 0.8;
+        }
+        .hidden { display: none; }
+        .installed-msg {
+            background: #4CAF50;
+            padding: 12px 20px;
+            border-radius: 10px;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <img src="/assets/images/logo.png" alt="Sigma" class="logo">
+        <h1>SIGMA</h1>
+        <p class="subtitle">Gestão de Equipamentos</p>
+        
+        <div id="installed-msg" class="installed-msg hidden">
+            ✅ App já instalado!
+        </div>
+        
+        <button id="install-btn" class="install-btn">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+            </svg>
+            Baixar App
+        </button>
+        
+        <button class="enter-btn" onclick="window.location.href='/'">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" width="20" height="20">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1" />
+            </svg>
+            Entrar no Sistema
+        </button>
+        
+        <div id="instructions" class="instructions hidden">
+            <h3>📱 Como instalar:</h3>
+            <p id="instruction-text"></p>
+        </div>
+    </div>
+
+    <script>
+        let deferredPrompt;
+        const installBtn = document.getElementById('install-btn');
+        const instructions = document.getElementById('instructions');
+        const instructionText = document.getElementById('instruction-text');
+        const installedMsg = document.getElementById('installed-msg');
+        
+        // Detectar se já está instalado
+        if (window.matchMedia('(display-mode: standalone)').matches) {
+            installedMsg.classList.remove('hidden');
+            installBtn.textContent = '✓ App Instalado';
+            installBtn.style.background = '#4CAF50';
+            installBtn.style.color = '#fff';
+        }
+        
+        // Detectar sistema operacional
+        const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+        const isAndroid = /Android/.test(navigator.userAgent);
+        
+        // Capturar evento de instalação
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            installBtn.classList.remove('hidden');
+        });
+        
+        // Clique no botão de instalar
+        installBtn.addEventListener('click', async () => {
+            if (deferredPrompt) {
+                deferredPrompt.prompt();
+                const { outcome } = await deferredPrompt.userChoice;
+                if (outcome === 'accepted') {
+                    installedMsg.classList.remove('hidden');
+                    installBtn.textContent = '✓ App Instalado';
+                    installBtn.style.background = '#4CAF50';
+                    installBtn.style.color = '#fff';
+                }
+                deferredPrompt = null;
+            } else {
+                // Mostrar instruções manuais
+                instructions.classList.remove('hidden');
+                if (isIOS) {
+                    instructionText.innerHTML = `
+                        <strong>iPhone/iPad:</strong><br>
+                        1. Toque no botão de compartilhar <strong>(⬆️)</strong> na barra inferior<br>
+                        2. Role para baixo e toque em <strong>"Adicionar à Tela de Início"</strong><br>
+                        3. Toque em <strong>"Adicionar"</strong>
+                    `;
+                } else if (isAndroid) {
+                    instructionText.innerHTML = `
+                        <strong>Android:</strong><br>
+                        1. Toque no menu <strong>(⋮)</strong> no canto superior<br>
+                        2. Toque em <strong>"Instalar app"</strong> ou <strong>"Adicionar à tela inicial"</strong><br>
+                        3. Confirme a instalação
+                    `;
+                } else {
+                    instructionText.innerHTML = `
+                        <strong>Computador:</strong><br>
+                        1. Clique no ícone de instalação na barra de endereço<br>
+                        2. Ou use o menu do navegador → "Instalar Sigma"
+                    `;
+                }
+            }
+        });
+        
+        // Detectar instalação
+        window.addEventListener('appinstalled', () => {
+            installedMsg.classList.remove('hidden');
+            installBtn.textContent = '✓ App Instalado';
+            installBtn.style.background = '#4CAF50';
+            installBtn.style.color = '#fff';
+            instructions.classList.add('hidden');
+        });
+    </script>
+</body>
+</html>
